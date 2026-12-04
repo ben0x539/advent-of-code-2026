@@ -2,27 +2,34 @@
 
 module Util (aoc) where
 
-import System.Environment (getProgName)
+import System.Environment
+import System.Directory
 import System.IO
 import Control.Exception
 import Text.Printf
+import Control.Monad
+import Data.List
 
-aoc :: (Show a, Show b) => (String -> a) -> (String -> b) -> IO ()
+aoc :: Show a => (String -> a) -> (String -> a) -> IO ()
 aoc part1 part2 = aoc_ (return . part1) (return . part2)
 
-aoc_ :: (Show a, Show b) => (String -> IO a) -> (String -> IO b) -> IO ()
+aoc_ :: Show a => (String -> IO a) -> (String -> IO a) -> IO ()
 aoc_ part1 part2 = do
   day <- getProgName
-  sample <- readFile $ printf "data/%s-sample.txt" day
   input <- readFile $ printf "data/%s-input.txt" day
-  hPutStrLn stderr "part 1 with sample:"
-  tryPrint $ part1 sample
-  hPutStrLn stderr "part 1 with input:"
-  tryPrint $ part1 input
-  hPutStrLn stderr "part 2 with sample:"
-  tryPrint $ part2 sample
-  hPutStrLn stderr "part 2 with input:"
-  tryPrint $ part2 input
+  samples <-
+    sort . filter ((day ++ "-sample") `isPrefixOf`) <$> listDirectory "data"
+  forM_ [(1 :: Int, part1), (2, part2)] $ \(n, p) -> do
+    forM_ samples $ \file -> do
+      sample <- readFile $ "data/" ++ file
+      case lines sample of
+        [line] -> hPrintf stderr "part %d with sample %s (%s):\n" n file line
+        _      -> hPrintf stderr "part %d with sample %s:\n"      n file
+      tryPrint $ p sample
+
+    hPrintf stderr "part %d with input:\n" n
+    tryPrint $ p input
+    hPutStrLn stderr ""
 
 tryPrint :: Show a => IO a -> IO ()
 tryPrint m = (m >>= print) `catch` complain

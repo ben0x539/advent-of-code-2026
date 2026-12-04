@@ -58,6 +58,7 @@ common basics
     build-depends:    base,
                       -- ^>=4.20.2.0,
                       bytestring,
+                      directory,
     other-modules:    Util,
     -- other-extensions:
 
@@ -66,7 +67,6 @@ executable getInput
     main-is:          getInput.hs
     build-depends:    sqlite-simple,
                       -- ^>=0.4.18.0,
-                      directory,
                       filepath,
                       -- ^>=1.5.4.0,
                       http-client,
@@ -79,3 +79,7 @@ executable getInput
 executable day-01
     import:           basics
     main-is:          day-01.hs
+
+executable day-02
+    import:           basics
+    main-is:          day-02.hs
