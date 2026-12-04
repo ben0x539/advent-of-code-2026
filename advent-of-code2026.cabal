@@ -83,3 +83,8 @@ executable day-01
 executable day-02
     import:           basics
     main-is:          day-02.hs
+
+executable day-03
+    import:           basics
+    main-is:          day-03.hs
+    build-depends:    containers,

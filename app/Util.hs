@@ -32,7 +32,7 @@ aoc_ part1 part2 = do
     hPutStrLn stderr ""
 
 tryPrint :: Show a => IO a -> IO ()
-tryPrint m = (m >>= print) `catch` complain
+tryPrint m = (m >>= print >> hFlush stdout) `catch` complain
   where
     complain :: SomeException -> IO ()
     complain e = hPutStrLn stderr $ " -- error: " ++ show e
